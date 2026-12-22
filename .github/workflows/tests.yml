@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, mbstring
+          coverage: none
+      - name: Install
+        run: composer install --no-interaction --no-progress
+      - name: PHP 8.0 safety net
+        run: php bin/check-php80.php
+      - name: Tests (real PHPUnit)
+        run: vendor/bin/phpunit

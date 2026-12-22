@@ -1,0 +1,36 @@
+{
+    "name": "pierreminiggio/voice-generator",
+    "description": "Generates speech in a cloned voice: runs the voice-generator Github Action, waits for it, downloads the audio from the private release and deletes the release",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0",
+        "pierreminiggio/github-action-run-starter": "^1.0",
+        "pierreminiggio/github-release-asset-downloader": "^1.0",
+        "pierreminiggio/github-release-deleter": "^1.0",
+        "pierreminiggio/github-release-detailer": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "PierreMiniggio\\VoiceGenerator\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PierreMiniggio\\VoiceGenerator\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.0.6"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable"
+}
